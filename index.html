@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relojes JP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .product-card img { object-fit: cover; height: 260px; }
+  </style>
+</head>
+<body class="bg-light">
+  <header class="py-4">
+    <div class="container d-flex justify-content-between align-items-end flex-wrap gap-2">
+      <div>
+        <h1 class="h3 mb-1">Relojes JP Galería</h1>
+        <p class="text-secondary mb-0">Categorías:</p>
+        <div class="mb-3">
+          <button class="btn btn-dark filter-btn" data-categoria="todos">Todos</button>
+          <button class="btn btn-outline-dark filter-btn" data-categoria="deportivo">Deportivo elegante</button>
+          <button class="btn btn-outline-dark filter-btn" data-categoria="clasico">Clásico elegante</button>
+          <button class="btn btn-outline-dark filter-btn" data-categoria="especial">Edición especial</button>
+        </div>
+      </div>
+      <div class="text-end small text-muted">Haz clic en <strong>Agregar</strong> o <strong>Retirar</strong>.</div>
+    </div>
+  </header>
+
+  <div class="container my-4">
+    <h3>🛒 Carrito (<span id="cartCount">0</span>)</h3>
+    <ul id="cartList" class="list-group"></ul>
+    <!-- Botón de pagar -->
+    <button id="payBtn" class="btn btn-success mt-3" disabled>Pagar</button>
+  </div>
+  <!-- Enlazamos el archivo JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+  <!-- Formulario para agregar productos -->
+  <section class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-md-10 d-flex flex-wrap gap-2">
+        <input type="text" id="imageInput" class="form-control" placeholder="URL de la imagen">
+        <input type="text" id="titleInput" class="form-control" placeholder="Nombre del producto">
+        <input type="text" id="priceInput" class="form-control" placeholder="Precio (ej: $15,000)">
+        <button id="addImageBtn" class="btn btn-primary">Agregar</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container pb-5">
+    <div id="galeria" class="row g-4">
+      <!-- Producto 1 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card product-card h-100 border border-secondary">
+          <img src="./clasico elegante.png" class="card-img-top" alt="JP Clasic Blue">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JP Clasic Blue</h5>
+            <p class="card-text">Precio: <strong class="precio">$12,900</strong></p>
+            <div class="mt-auto d-flex gap-2 pt-2">
+              <button type="button" class="btn btn-success select-btn">Agregar</button>
+              <button type="button" class="btn btn-outline-secondary deselect-btn">Retirar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card product-card h-100 border border-secondary">
+          <img src="./deportivo elegante.png" class="card-img-top" alt="JP Sport Blue">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JP Sport Blue</h5>
+            <p class="card-text">Precio: <strong class="precio">$15,000</strong></p>
+            <div class="mt-auto d-flex gap-2 pt-2">
+              <button type="button" class="btn btn-success select-btn">Agregar</button>
+              <button type="button" class="btn btn-outline-secondary deselect-btn">Retirar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card product-card h-100 border border-secondary">
+          <img src="./special edition.png" class="card-img-top" alt="JP Special Edition">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JP Special Edition</h5>
+            <p class="card-text">Precio: <strong class="precio">$50,000</strong></p>
+            <div class="mt-auto d-flex gap-2 pt-2">
+              <button type="button" class="btn btn-success select-btn">Agregar</button>
+              <button type="button" class="btn btn-outline-secondary deselect-btn">Retirar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Script del carrito -->
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const titleInput = document.getElementById("titleInput");
+    const priceInput = document.getElementById("priceInput");
+    const addImageBtn = document.getElementById("addImageBtn");
+    const galeria = document.getElementById("galeria");
+    const cartList = document.getElementById("cartList");
+    const cartCount = document.getElementById("cartCount");
+
+    let carrito = [];
+
+    addImageBtn.addEventListener("click", () => {
+      const imageUrl = imageInput.value.trim();
+      const title = titleInput.value.trim();
+      const price = priceInput.value.trim();
+
+      if (imageUrl !== "" && title !== "" && price !== "") {
+        const col = document.createElement("div");
+        col.classList.add("col-sm-6", "col-md-4");
+
+        col.innerHTML = `
+          <div class="card product-card h-100 border border-secondary">
+            <img src="${imageUrl}" class="card-img-top" alt="${title}" />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${title}</h5>
+              <p class="card-text">Precio: <strong class="precio">${price}</strong></p>
+              <div class="mt-auto d-flex gap-2 pt-2">
+                <button type="button" class="btn btn-success select-btn">Agregar</button>
+                <button type="button" class="btn btn-outline-secondary deselect-btn">Retirar</button>
+              </div>
+            </div>
+          </div>`;
+
+        galeria.appendChild(col);
+
+        col.querySelector(".select-btn").addEventListener("click", () => {
+          addToCart(title, price, imageUrl);
+        });
+
+        col.querySelector(".deselect-btn").addEventListener("click", () => {
+          removeFromCart(title);
+        });
+
+        imageInput.value = "";
+        titleInput.value = "";
+        priceInput.value = "";
+      } else {
+        alert("Por favor completa todos los campos.");
+      }
+    });
+
+    function addToCart(title, price, imageUrl) {
+      if (!carrito.some(item => item.title === title)) {
+        const product = { title, price, imageUrl };
+        carrito.push(product);
+        renderCart();
+      }
+    }
+
+    function removeFromCart(title) {
+      carrito = carrito.filter(item => item.title !== title);
+      renderCart();
+    }
+
+    function renderCart() {
+      cartList.innerHTML = "";
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.classList.add("list-group-item", "d-flex", "justify-content-between", "align-items-center");
+        li.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+              <strong>${item.title}</strong><br>
+              <small>${item.price}</small>
+            </div>
+            <button class="btn btn-sm btn-danger">X</button>
+          </div>`;
+        li.querySelector("button").addEventListener("click", () => {
+          removeFromCart(item.title);
+        });
+        cartList.appendChild(li);
+      });
+      cartCount.textContent = carrito.length;
+    }
+
+    document.querySelectorAll(".product-card").forEach(card => {
+      const title = card.querySelector(".card-title").textContent;
+      const price = card.querySelector(".precio").textContent;
+      const imageUrl = card.querySelector("img").src;
+
+      card.querySelector(".select-btn").addEventListener("click", () => {
+        addToCart(title, price, imageUrl);
+      });
+
+      card.querySelector(".deselect-btn").addEventListener("click", () => {
+        removeFromCart(title);
+      });
+    });
+  </script>
+</body>
+</html>
+
+
